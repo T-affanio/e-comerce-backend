@@ -1,0 +1,6 @@
+node_modules/
+.env
+.DS_Store
+src/generate/prisma
+/src/generated/prisma
+prisma/VSCodeUserSetup-x64-1.105.0.exe
