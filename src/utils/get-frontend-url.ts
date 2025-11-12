@@ -1,3 +1,3 @@
-export const getFrontendUrl = () => {
-  return process.env.FRONT_END_URL || "";
-};
+export const getFrontendURL = () => {
+    return process.env.FRONT_END_URL || '';
+}

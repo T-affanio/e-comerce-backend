@@ -39,7 +39,6 @@ model UserAddress {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @default(now()) @updatedAt
   user       User     @relation(fields: [userId], references: [id])
-
 }
 
 model Banner {
@@ -47,7 +46,7 @@ model Banner {
   img       String
   link      String
   createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
 }
 
 model Product {
@@ -60,10 +59,10 @@ model Product {
   salesCount  Int               @default(0)
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @default(now()) @updatedAt
-  image      ProductImage[]
+  images      ProductImage[]
   metadata    ProductMetadata[]
   category    Category?         @relation(fields: [categoryId], references: [id])
-  order       OrderProduct[]
+  orders      OrderProduct[]
 }
 
 model ProductImage {
@@ -91,7 +90,7 @@ model Category {
   name      String
   createdAt DateTime           @default(now())
   updatedAt DateTime           @default(now()) @updatedAt
-  product   Product[]
+  products  Product[]
   metadata  CategoryMetadata[]
 }
 
@@ -102,10 +101,10 @@ model CategoryMetadata {
   createdAt  DateTime        @default(now())
   updatedAt  DateTime        @default(now()) @updatedAt
   category   Category        @relation(fields: [categoryId], references: [id])
-  values     MetadataVelue[]
+  values     MetadataValue[]
 }
 
-model MetadataVelue {
+model MetadataValue {
   id                 String           @id
   label              String
   categoryMetadataId String
@@ -115,12 +114,12 @@ model MetadataVelue {
 }
 
 model Order {
-  id                 Int           @id @default(autoincrement())
+  id                 Int            @id @default(autoincrement())
   userId             Int
-  status             String        @default("pending")
+  status             String         @default("pending")
   total              Float
-  shippingCost       Float         @default(0)
-  shippingDays       Int           @default(0)
+  shippingCost       Float          @default(0)
+  shippingDays       Int            @default(0)
   shippingZipcode    String?
   shippingStreet     String?
   shippingNumber     String?
@@ -128,20 +127,20 @@ model Order {
   shippingState      String?
   shippingCountry    String?
   shippingComplement String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now()) @updatedAt
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @default(now()) @updatedAt
   orderItems         OrderProduct[]
-  user               User          @relation(fields: [userId], references: [id])
+  user               User           @relation(fields: [userId], references: [id])
 }
 
 model OrderProduct {
   id        Int      @id @default(autoincrement())
   orderId   Int
-  ProductId Int
+  productId Int
   quantity  Int      @default(1)
   price     Float
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
   order     Order    @relation(fields: [orderId], references: [id])
-  product   Product  @relation(fields: [ProductId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
 }

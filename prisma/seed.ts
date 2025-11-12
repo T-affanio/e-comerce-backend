@@ -63,28 +63,28 @@ async function main() {
     // Create MetadataValues
     console.log('Creating metadata values...')
     const metadataValues = await Promise.all([
-        prisma.metadataVelue.create({
+        prisma.metadataValue.create({
             data: {
                 id: 'node',
                 label: 'Node',
                 categoryMetadataId: 'tech'
             }
         }),
-        prisma.metadataVelue.create({
+        prisma.metadataValue.create({
             data: {
                 id: 'react',
                 label: 'React',
                 categoryMetadataId: 'tech'
             }
         }),
-        prisma.metadataVelue.create({
+        prisma.metadataValue.create({
             data: {
                 id: 'python',
                 label: 'Python',
                 categoryMetadataId: 'tech'
             }
         }),
-        prisma.metadataVelue.create({
+        prisma.metadataValue.create({
             data: {
                 id: 'php',
                 label: 'PHP',
